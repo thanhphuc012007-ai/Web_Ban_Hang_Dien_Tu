@@ -7,11 +7,11 @@
 | Y2 - Dùng Gen AI + RAG sinh Test Plan + Test Case | Hoàn thành | `docs/AI_EVIDENCE.md` giai đoạn 1 |
 | Y2 - Ghi prompt + phiên bản AI + bản chỉnh sửa | Hoàn thành | `docs/AI_EVIDENCE.md` mục 1.1 - 1.3 và phụ lục prompt log |
 | **Y3** Cài đặt JUnit, viết test script, thực thi | Hoàn thành | 6 test class, 81 lượt test PASS; báo cáo Extent `target/extent-reports/index.html` |
-| **Y4** Selenium đăng ký, đăng nhập, CRUD giao diện | Hoàn thành | `AuthSeleniumE2ETest` (7), `ProductSeleniumE2ETest` (11), Page Object Model, ảnh `test-screenshots/` |
+| **Y4** Selenium đăng ký, đăng nhập, CRUD giao diện | Hoàn thành | `AuthSeleniumE2ETest` (7), `ProductSeleniumE2ETest` (11), Page Object Model |
 | **Y5** Đưa source lên GitHub + GitHub Actions | Hoàn thành | `.github/workflows/ci.yml`, `docs/Y5_CICD.md` |
 | Y5 - Chạy test khi push/pull request | Hoàn thành | Trigger `push`, `pull_request` |
 | Y5 - Hỗ trợ group smoke | Hoàn thành | `workflow_dispatch` input + `mvn test -Dgroups=smoke`; 6 test có `@Tag("smoke")` |
-| Y5 - Upload report lên Artifacts | Hoàn thành | Upload `target/extent-reports`, `target/surefire-reports`, `test-screenshots` |
+| Y5 - Upload report lên Artifacts | Hoàn thành | Upload `target/extent-reports`, `target/surefire-reports` |
 | **Y6** Sử dụng AI và ghi chép đầy đủ | Hoàn thành | `docs/AI_EVIDENCE.md`: test design, Page Object, debug, workflow, review |
 | Y6 - Prompt + code AI vs code cuối | Hoàn thành | `docs/AI_EVIDENCE.md` giai đoạn 2 (bảng so sánh AI draft vs code cuối) |
 | Y6 - Log lỗi + AI hỗ trợ debug | Hoàn thành | `docs/AI_EVIDENCE.md` giai đoạn 3 (`StaleElementReferenceException`) |
@@ -30,4 +30,4 @@ mvn test -Dgroups=smoke           # 6/6 PASS
 Đặt tên file theo quy định: `<Tên>_<Mã môn>_Assignment.zip`  
 Ví dụ: `NguyenTanLoc_MOB1014_Assignment.zip` (thay mã môn theo lớp của bạn).
 
-Nội dung nên có: toàn bộ source code, `docs/`, `test-screenshots/`, `README.md`, `pom.xml`, báo cáo `.docx`/`.md` nếu có.
+Nội dung nên có: toàn bộ source code, `docs/`, `README.md`, `pom.xml`, báo cáo `.docx`/`.md` nếu có.

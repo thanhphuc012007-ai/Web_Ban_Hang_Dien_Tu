@@ -39,8 +39,8 @@
 | REG-24 | Mật khẩu ngắn qua Controller | Giá trị biên | POST mật khẩu `123` | Lỗi field `password` | `AuthControllerIntegrationTest$RegisterFlowTests#processRegister_shortPassword_returnsRegisterWithPasswordError` |
 | REG-25 | Xác nhận mật khẩu sai qua Controller | Phân vùng | POST mật khẩu `Secret123`, xác nhận `Secret124` | Lỗi field `confirmPassword`; form xóa trống 2 ô mật khẩu | `AuthControllerIntegrationTest$RegisterFlowTests#processRegister_mismatchedConfirmPassword_returnsRegisterAndClearsPasswords` |
 | REG-26 | Mở trang đăng ký trên Chrome | E2E | Điều hướng `/register` | Tiêu đề chứa `Đăng ký`; form hiển thị; chụp `01_register_page.png` | `AuthSeleniumE2ETest#test01_openRegisterPage` |
-| REG-27 | Hiển thị 5 lỗi validation trên UI | E2E + bảng quyết định R1,R2,R4,R6 | Submit fullName rỗng, email sai, username có khoảng trắng, mật khẩu `123`, xác nhận `456` | `#errorAlert` hiển thị; đúng 5 phần tử `.field-error`; chụp ảnh | `AuthSeleniumE2ETest#test02_registerValidationErrors` |
-| REG-28 | Đăng ký thành công chuyển sang `/login` | E2E | Nhập dữ liệu hợp lệ và submit | URL chứa `/login`; `#successAlert` có `Đăng ký tài khoản thành công`; repository có 1 user; chụp ảnh | `AuthSeleniumE2ETest#test03_registerSuccessRedirectLogin` |
+| REG-27 | Hiển thị 5 lỗi validation trên UI | E2E + bảng quyết định R1,R2,R4,R6 | Submit fullName rỗng, email sai, username có khoảng trắng, mật khẩu `123`, xác nhận `456` | `#errorAlert` hiển thị; đúng 5 phần tử `.field-error` | `AuthSeleniumE2ETest#test02_registerValidationErrors` |
+| REG-28 | Đăng ký thành công chuyển sang `/login` | E2E | Nhập dữ liệu hợp lệ và submit | URL chứa `/login`; `#successAlert` có `Đăng ký tài khoản thành công`; repository có 1 user | `AuthSeleniumE2ETest#test03_registerSuccessRedirectLogin` |
 | REG-29 | Trùng email/username hiển thị đúng lỗi trên UI | E2E | Đăng ký thành công, sau đó đăng ký lại email và username | Lỗi `Email này đã được đăng ký`; lỗi `Tên đăng nhập này đã tồn tại`; chụp 2 ảnh | `AuthSeleniumE2ETest#test04_registerDuplicateEmailAndUsername` |
 
 ---
@@ -64,8 +64,8 @@
 | LOG-13 | Sai mật khẩu hoặc tài khoản chưa tồn tại | Tích hợp | 2 lượt dữ liệu sai | View `login`, có `errorMessage`, không tạo session | `AuthControllerIntegrationTest$LoginFlowTests#processLogin_wrongPasswordOrUnknownUser_returnsLoginWithError` |
 | LOG-14 | Đăng xuất hủy session | Chuyển trạng thái | Có session, gọi POST `/logout` | Redirect `/`, session bị invalidate | `AuthControllerIntegrationTest$LoginFlowTests#logout_invalidatesSessionAndRedirectsHome` |
 | LOG-15 | Đọc lại repository sau khởi động vẫn đăng nhập được | BR-11 | Tạo user, gọi `userRepository.init()` rồi đăng nhập | Đăng nhập thành công | `AuthControllerIntegrationTest$LoginFlowTests#login_afterRepositoryReload_succeeds` |
-| LOG-16 | Đăng nhập sai hiển thị lỗi trên UI | E2E | Đăng ký user rồi đăng nhập `WrongPass123` | `#errorAlert` chứa `không chính xác`; mật khẩu bị xóa; chụp ảnh | `AuthSeleniumE2ETest#test05_loginFailed` |
-| LOG-17 | Đăng nhập thành công bằng username trên UI | E2E | Đăng nhập `nguyenvanan` + `Secret123` | URL `/`; `#userGreeting` chứa họ tên; nút đăng xuất hiển thị; chụp ảnh | `AuthSeleniumE2ETest#test06_loginWithUsernameSuccess` |
+| LOG-16 | Đăng nhập sai hiển thị lỗi trên UI | E2E | Đăng ký user rồi đăng nhập `WrongPass123` | `#errorAlert` chứa `không chính xác`; mật khẩu bị xóa | `AuthSeleniumE2ETest#test05_loginFailed` |
+| LOG-17 | Đăng nhập thành công bằng username trên UI | E2E | Đăng nhập `nguyenvanan` + `Secret123` | URL `/`; `#userGreeting` chứa họ tên; nút đăng xuất hiển thị | `AuthSeleniumE2ETest#test06_loginWithUsernameSuccess` |
 | LOG-18 | Đăng nhập bằng email và đăng xuất | E2E + chuyển trạng thái | Đăng nhập bằng email, sau đó bấm `#logoutBtn` | Hiển thị lời chào; đăng xuất quay về khách, có `#successAlert`; chụp 2 ảnh | `AuthSeleniumE2ETest#test07_loginByEmailAndLogout` |
 
 ---
@@ -105,15 +105,15 @@
 | PRD-C01 | Mở form thêm sản phẩm | Luồng giao diện | GET `/admin/products/create` | View `admin/product-form`; model có `productForm`, `categories` | `AdminProductControllerIntegrationTest#getCreateForm_returnsFormView` |
 | PRD-C02 | Mở form Create trên Chrome | E2E | Điều hướng `/admin/products/create` | Form hiển thị, URL đúng; chụp `y4_07_create_form.png` | `ProductSeleniumE2ETest#test07_openCreateForm` |
 | PRD-C03 | Submit form trống | Bảng quyết định | POST `/admin/products/create` không dữ liệu | View form; lỗi tại 7 field bắt buộc; có `errorMessage` | `AdminProductControllerIntegrationTest#postCreate_blankFields_returnsFormWithFieldErrors` |
-| PRD-C04 | Submit form trống trên UI | E2E | Mở form Create, bấm submit | `#errorAlert` có nội dung; >=5 lỗi field; chụp ảnh | `ProductSeleniumE2ETest#test08_createValidationErrors` |
+| PRD-C04 | Submit form trống trên UI | E2E | Mở form Create, bấm submit | `#errorAlert` có nội dung; >=5 lỗi field | `ProductSeleniumE2ETest#test08_createValidationErrors` |
 | PRD-C05 | Tạo sản phẩm hợp lệ | Luồng nghiệp vụ | POST đủ dữ liệu, ảnh trống, specs 2 dòng | Redirect `/admin/products`; flash thành công; sản phẩm lưu; ảnh mặc định; specs đúng | `AdminProductControllerIntegrationTest#postCreate_validInput_redirectsAndPersistsProduct` |
-| PRD-C06 | Tạo sản phẩm hợp lệ trên UI | E2E | Điền form hợp lệ, bật `inStock`, `featured`, submit | Chuyển danh sách admin; thông báo thành công; sản phẩm xuất hiện; chụp ảnh | `ProductSeleniumE2ETest#test09_createProductSuccess` |
+| PRD-C06 | Tạo sản phẩm hợp lệ trên UI | E2E | Điền form hợp lệ, bật `inStock`, `featured`, submit | Chuyển danh sách admin; thông báo thành công; sản phẩm xuất hiện | `ProductSeleniumE2ETest#test09_createProductSuccess` |
 | PRD-C07 | Giá bán = 0 vi phạm biên dưới | Giá trị biên | POST `price=0` | Lỗi field `price` | `AdminProductControllerIntegrationTest#postCreate_priceZero_returnsPriceFieldError` |
 | PRD-C08 | Giá gốc = -1 vi phạm biên dưới | Giá trị biên | POST `originalPrice=-1` | Lỗi field `originalPrice` | `AdminProductControllerIntegrationTest#postCreate_negativeOriginalPrice_returnsOriginalPriceFieldError` |
 | PRD-C09 | Tên sản phẩm 151 ký tự vượt biên trên | Giá trị biên | POST `name` gồm 151 ký tự `A` | Lỗi field `name` | `AdminProductControllerIntegrationTest#postCreate_nameLength151_returnsNameFieldError` |
 | PRD-C10 | Mô tả ngắn 256 ký tự vượt biên trên | Giá trị biên | POST `shortDescription` gồm 256 ký tự `A` | Lỗi field `shortDescription` | `AdminProductControllerIntegrationTest#postCreate_shortDescriptionLength256_returnsShortDescriptionFieldError` |
-| PRD-C11 | Sản phẩm mới xuất hiện trong danh sách/tìm kiếm admin | Luồng nghiệp vụ | Sau khi tạo, mở `/admin/products`, tìm theo tên | Đúng 1 dòng là sản phẩm vừa tạo; chụp ảnh | `ProductSeleniumE2ETest#test10_createdProductVisibleInAdminList` |
-| PRD-C12 | Mở chi tiết sản phẩm vừa tạo | Luồng giao diện | Tìm sản phẩm vừa tạo và mở chi tiết | URL chứa `/products/`; trang chứa tên và thương hiệu; chụp ảnh | `ProductSeleniumE2ETest#test11_openCreatedProductDetail` |
+| PRD-C11 | Sản phẩm mới xuất hiện trong danh sách/tìm kiếm admin | Luồng nghiệp vụ | Sau khi tạo, mở `/admin/products`, tìm theo tên | Đúng 1 dòng là sản phẩm vừa tạo | `ProductSeleniumE2ETest#test10_createdProductVisibleInAdminList` |
+| PRD-C12 | Mở chi tiết sản phẩm vừa tạo | Luồng giao diện | Tìm sản phẩm vừa tạo và mở chi tiết | URL chứa `/products/`; trang chứa tên và thương hiệu | `ProductSeleniumE2ETest#test11_openCreatedProductDetail` |
 
 ---
 

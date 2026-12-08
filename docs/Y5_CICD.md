@@ -27,7 +27,6 @@ Khi chạy tay: **Actions -> CI - Build & Automated Test -> Run workflow -> ch�
 6. **Show test summary** - ghi các dòng `Tests run` vào `$GITHUB_STEP_SUMMARY`.
 7. **Upload artifacts** (`if: always()`)
    - `test-reports-<run>-<group>`: `target/extent-reports/` + `target/surefire-reports/`.
-   - `selenium-screenshots-<run>-<group>`: `test-screenshots/`.
 
 ## 3. Nhóm smoke
 
@@ -60,7 +59,6 @@ mvn test -DexcludedGroups=e2e
   - `src/test/resources/META-INF/services/org.junit.jupiter.api.extension.Extension`
   - `src/test/resources/junit-platform.properties` (`junit.jupiter.extensions.autodetection.enabled=true`)
 - Báo cáo HTML: `target/extent-reports/index.html`.
-- Ảnh Selenium được đính kèm vào từng test nhờ `ExtentReportExtension.attachScreenshot(...)`.
 - Báo cáo Surefire XML/TXT: `target/surefire-reports/`.
 
 ## 5. Artifacts trên GitHub
@@ -68,7 +66,6 @@ mvn test -DexcludedGroups=e2e
 Sau mỗi lần chạy, vào **Actions -> chọn run -> Artifacts** để tải:
 
 - `test-reports-<run>-<group>.zip`: mở `extent-reports/index.html` để xem báo cáo trực quan.
-- `selenium-screenshots-<run>-<group>.zip`: ảnh minh chứng các bước E2E.
 
 ## 6. Bảo mật và ổn định
 

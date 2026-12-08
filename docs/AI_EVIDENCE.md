@@ -14,7 +14,7 @@
 | Giai đoạn | Yêu cầu AI | Prompt chính | Đầu ra AI | Phiên bản cuối | File |
 |---|---|---|---|---|---|
 | 1. Thiết kế Test Case & Test Plan | Gen AI + RAG | Cung cấp business rule + mã nguồn, yêu cầu Test Plan ngắn + test case chi tiết | Dàn ý Test Plan, bảng test case sơ bộ | Bổ sung 20 business rule, 73 test case, truy vết 81 lượt test | `docs/Y2_TEST_PLAN.md`, `docs/Y2_TEST_CASES.md` |
-| 2. Viết Page Object & Test Script | AI Agent | Sinh Page Object cho Home/Admin/Create, dùng WebDriverWait, không `Thread.sleep` | Khung Page Object + locator XPath theo text | Thay locator bằng `id`/`data-testid`; thêm `stalenessOf`; bổ sung chụp ảnh | `src/test/java/com/electronicstore/e2e/pages/*` |
+| 2. Viết Page Object & Test Script | AI Agent | Sinh Page Object cho Home/Admin/Create, dùng WebDriverWait, không `Thread.sleep` | Khung Page Object + locator XPath theo text | Thay locator bằng `id`/`data-testid`; thêm `stalenessOf` | `src/test/java/com/electronicstore/e2e/pages/*` |
 | 3. Xử lý lỗi & Debug | AI Agent | Phân tích `StaleElementReferenceException` khi tìm kiếm/lọc | Giải thích nguyên nhân, đề xuất `stalenessOf` + wait điều kiện | Áp dụng `waitForRefresh` trước khi đọc kết quả mới | `HomeProductListPage`, `AdminProductListPage` |
 | 4. Viết GitHub Actions | Gen AI | Sinh workflow chạy test khi push/PR, hỗ trợ smoke, upload report | YAML v1 chỉ chạy `mvn test` | Thêm setup Chrome/ChromeDriver, input smoke, Extent/Surefire artifact, quyền, concurrency | `.github/workflows/ci.yml` |
 | 5. Tối ưu & Review | AI Agent | Review code test, đề xuất cải tiến | Danh sách 8 đề xuất | Áp dụng 6, giữ nguyên 2 có lý do | Tài liệu này, mục 6 |
@@ -126,7 +126,6 @@ public HomeProductListPage search(String keyword) {
 | Chờ | `Thread.sleep(1000)` | `WebDriverWait` + `ExpectedConditions` | Không flaky, chạy nhanh hơn |
 | Locator | XPath theo text | `id` / CSS class ổn định | Ít phụ thuộc thay đổi giao diện/ngôn ngữ |
 | Kết quả cũ | Đọc ngay sau click | `stalenessOf(marker)` | Tránh đọc nhầm DOM cũ |
-| Ảnh | Không có | `ScreenshotUtils.capture` + gắn vào Extent | Minh chứng trực quan |
 
 Mã cuối: `src/test/java/com/electronicstore/e2e/pages/BasePage.java`, `HomeProductListPage.java`, `AdminProductListPage.java`, `ProductCreatePage.java`.
 
@@ -219,7 +218,7 @@ jobs:
 - `workflow_dispatch.inputs.test_group` với 2 lựa chọn `full` / `smoke`.
 - `browser-actions/setup-chrome@v2` + `install-chromedriver: true`; cấu hình `CHROME_BIN`, `SE_CHROME_BIN`, symlink `google-chrome`.
 - Truyền `-Dwebdriver.chrome.driver="$CHROMEDRIVER_PATH"` cho Maven.
-- Upload 2 artifact: báo cáo (`target/extent-reports`, `target/surefire-reports`) và ảnh (`test-screenshots`).
+- Upload 1 artifact: báo cáo (`target/extent-reports`, `target/surefire-reports`).
 - `if: always()` để vẫn upload khi test fail; `permissions: contents: read`; `concurrency` chống chạy trùng.
 - Ghi tóm tắt `Tests run` vào `$GITHUB_STEP_SUMMARY`.
 

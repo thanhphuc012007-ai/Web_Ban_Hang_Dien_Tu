@@ -92,7 +92,7 @@ Web_Bán_Hàng_Điện_Tử/
 │       ├── AuthSeleniumE2ETest.java
 │       ├── ProductSeleniumE2ETest.java
 │       ├── pages/                     # Page Object Model
-│       └── support/                   # WebDriverFactory, ScreenshotUtils
+│       └── support/                   # WebDriverFactory
 │
 ├── data/
 │   └── users.json
@@ -187,7 +187,7 @@ Mã nguồn chính:
 - `src/main/resources/templates/admin/product-list.html`
 - `src/main/resources/templates/admin/product-form.html`
 
-Bộ test Selenium (11 test case, tự chụp ảnh vào `test-screenshots/y4_*.png`):
+Bộ test Selenium (11 test case):
 
 - `src/test/java/com/electronicstore/e2e/ProductSeleniumE2ETest.java`
 - Page Object: `src/test/java/com/electronicstore/e2e/pages/`
@@ -231,13 +231,12 @@ Toàn bộ test được viết bằng JUnit 5, Mockito, Spring Boot Test, MockM
 | `UserRepositoryTest` | Repository (`@TempDir`) | 4 | PASS |
 | `AuthControllerIntegrationTest` | Integration (MockMvc) | 18 | PASS |
 | `AdminProductControllerIntegrationTest` | Integration (MockMvc) | 11 | PASS |
-| `AuthSeleniumE2ETest` | E2E (Chrome + screenshot) | 7 | PASS |
-| `ProductSeleniumE2ETest` | E2E (Chrome + screenshot) | 11 | PASS |
+| `AuthSeleniumE2ETest` | E2E (Chrome) | 7 | PASS |
+| `ProductSeleniumE2ETest` | E2E (Chrome) | 11 | PASS |
 | **Tổng** |  | **81** | **81/81 PASS** |
 
 Báo cáo HTML tự động (ExtentReports): `target/extent-reports/index.html`  
-Báo cáo Surefire: `target/surefire-reports/`  
-Ảnh minh chứng: `test-screenshots/`
+Báo cáo Surefire: `target/surefire-reports/`
 
 ---
 

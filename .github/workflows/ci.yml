@@ -83,12 +83,3 @@ jobs:
             target/surefire-reports/
           if-no-files-found: warn
           retention-days: 14
-
-      - name: Upload Selenium screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: selenium-screenshots-${{ github.run_number }}-${{ env.TEST_GROUP }}
-          path: test-screenshots/
-          if-no-files-found: warn
-          retention-days: 14

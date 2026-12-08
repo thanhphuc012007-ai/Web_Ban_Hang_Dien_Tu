@@ -20,7 +20,6 @@ Yêu cầu kỹ thuật đã thực hiện:
 
 - Viết **Page Object** cho từng màn hình, không viết locator trực tiếp trong test.
 - Sử dụng **`WebDriverWait` + `ExpectedConditions`** thay cho `Thread.sleep`.
-- **Chụp ảnh minh chứng** sau mỗi bước kiểm thử đã pass assertion.
 - Locator dùng `id` / `data-testid` ổn định để Thành viên 5 tái sử dụng cho Update/Delete.
 
 ---
@@ -50,7 +49,6 @@ Các trường được kiểm tra phía server: tên sản phẩm, danh mục, 
 | Lớp | Vai trò |
 |---|---|
 | `e2e/support/WebDriverFactory.java` | Khởi tạo Chrome headless, cấu hình chromedriver cache, tạo `WebDriverWait` (10 giây) |
-| `e2e/support/ScreenshotUtils.java` | Chụp ảnh vào `test-screenshots/`, kiểm tra file tồn tại và có dữ liệu |
 | `e2e/pages/BasePage.java` | Đóng gói `open/type/click/text/visible`, wait URL và các helper dùng chung |
 | `e2e/pages/HomeProductListPage.java` | Trang chủ: danh sách, tìm kiếm, lọc danh mục, mở chi tiết |
 | `e2e/pages/AdminProductListPage.java` | Màn hình quản trị: danh sách, tìm kiếm, lọc, mở form Create |
@@ -80,7 +78,7 @@ Test sử dụng `@SpringBootTest(webEnvironment = RANDOM_PORT)` để chạy se
 
 ---
 
-## 5. Cơ chế wait và chụp ảnh minh chứng
+## 5. Cơ chế wait
 
 ### 5.1. Wait tường minh
 
@@ -105,23 +103,6 @@ private void waitForRefresh(WebElement marker) {
     }
 }
 ```
-
-### 5.2. Chụp ảnh
-
-```java
-public static Path capture(WebDriver driver, Path dir, String fileName) throws IOException {
-    Files.createDirectories(dir);
-    File source = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
-    Path destination = dir.resolve(fileName);
-    Files.copy(source.toPath(), destination, StandardCopyOption.REPLACE_EXISTING);
-    if (!Files.exists(destination) || Files.size(destination) <= 0L) {
-        throw new IllegalStateException("Screenshot is empty: " + destination);
-    }
-    return destination;
-}
-```
-
-Ảnh được lưu tại `test-screenshots/` với tiền tố `y4_`.
 
 ---
 
@@ -160,19 +141,7 @@ Thời gian chạy toàn bộ suite: khoảng 38 giây (BUILD SUCCESS), báo cá
 
 ## 8. Minh chứng hình ảnh
 
-| Hình | Mô tả | Tệp |
-|---|---|---|
-| 1 | Danh sách sản phẩm trên trang chủ | `test-screenshots/y4_01_product_list.png` |
-| 2 | Tìm kiếm “MacBook” có kết quả | `test-screenshots/y4_02_search_found.png` |
-| 3 | Tìm kiếm không có kết quả | `test-screenshots/y4_03_search_empty.png` |
-| 4 | Tìm kiếm không phân biệt hoa/thường | `test-screenshots/y4_04_search_case_insensitive.png` |
-| 5 | Lọc danh mục Laptop | `test-screenshots/y4_05_filter_category.png` |
-| 6 | Kết hợp lọc Tai nghe + từ khóa Sony | `test-screenshots/y4_06_filter_and_search.png` |
-| 7 | Form thêm sản phẩm | `test-screenshots/y4_07_create_form.png` |
-| 8 | Lỗi validation khi submit trống | `test-screenshots/y4_08_create_validation.png` |
-| 9 | Tạo sản phẩm thành công | `test-screenshots/y4_09_create_success.png` |
-| 10 | Sản phẩm mới trong danh sách admin | `test-screenshots/y4_10_created_product_in_admin_list.png` |
-| 11 | Chi tiết sản phẩm vừa tạo | `test-screenshots/y4_11_created_product_detail.png` |
+Ảnh minh chứng các bước E2E được nhúng trong bản báo cáo `.docx`. Báo cáo HTML đầy đủ được sinh tại `target/extent-reports/index.html` sau mỗi lần chạy test.
 
 ---
 

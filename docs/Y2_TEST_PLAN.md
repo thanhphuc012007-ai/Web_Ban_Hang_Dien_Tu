@@ -63,9 +63,9 @@ Các quy tắc dưới đây được trích từ mã nguồn và tài liệu d�
 | Unit Test | Kiểm tra logic `AuthService` độc lập, mock repository | JUnit 5, Mockito, AssertJ | `AuthServiceTest` |
 | Repository Test | Kiểm tra đọc/ghi JSON, tạo file, tự tăng ID, tìm kiếm | JUnit 5 `@TempDir`, Jackson | `UserRepositoryTest` |
 | Integration Test | Kiểm tra Controller + Validation + Service + Repository + View + Session | Spring Boot Test, MockMvc | `AuthControllerIntegrationTest`, `AdminProductControllerIntegrationTest` |
-| E2E UI Test | Kiểm tra giao diện thật trên Chrome, chụp ảnh minh chứng | Selenium WebDriver 4.54.0, Page Object Model, `WebDriverWait` | `AuthSeleniumE2ETest`, `ProductSeleniumE2ETest` |
+| E2E UI Test | Kiểm tra giao diện thật trên Chrome | Selenium WebDriver 4.54.0, Page Object Model, `WebDriverWait` | `AuthSeleniumE2ETest`, `ProductSeleniumE2ETest` |
 
-**Nguyên tắc:** không dùng `Thread.sleep`; mọi thao tác UI chờ điều kiện cụ thể; mỗi bước quan trọng chụp ảnh; locator ưu tiên `id`/`data-testid` ổn định.
+**Nguyên tắc:** không dùng `Thread.sleep`; mọi thao tác UI chờ điều kiện cụ thể; locator ưu tiên `id`/`data-testid` ổn định.
 
 ## 5. Kỹ thuật thiết kế test case
 
