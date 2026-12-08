@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="400" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="280" rx="16" fill="url(#bg6)"/>
+  <circle cx="200" cy="140" r="90" fill="#EFF6FF"/>
+  <!-- Case -->
+  <rect x="122" y="110" width="156" height="110" rx="34" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+  <line x1="122" y1="146" x2="278" y2="146" stroke="#CBD5E1" stroke-width="2"/>
+  <circle cx="200" cy="174" r="4" fill="#22C55E"/>
+  <!-- Left & Right Earbuds -->
+  <ellipse cx="166" cy="96" rx="22" ry="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
+  <rect x="160" y="106" width="12" height="32" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
+  <ellipse cx="158" cy="94" rx="6" ry="9" fill="#334155"/>
+  <ellipse cx="234" cy="96" rx="22" ry="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
+  <rect x="228" y="106" width="12" height="32" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
+  <ellipse cx="242" cy="94" rx="6" ry="9" fill="#334155"/>
+  <text x="200" y="246" text-anchor="middle" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">AIRPODS PRO 2 • H2</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none">
+  <defs>
+    <linearGradient id="bg9" x1="0" y1="0" x2="400" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="mouse9" x1="150" y1="45" x2="250" y2="225" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="280" rx="16" fill="url(#bg9)"/>
+  <circle cx="200" cy="140" r="88" fill="#DBEAFE"/>
+  <path d="M148 118 C148 64, 174 46, 204 46 C236 46, 256 72, 256 124 C256 184, 240 226, 200 226 C162 226, 146 188, 148 118 Z" fill="url(#mouse9)" stroke="#475569" stroke-width="2"/>
+  <path d="M148 122 L256 122" stroke="#475569" stroke-width="2"/>
+  <line x1="202" y1="48" x2="202" y2="122" stroke="#475569" stroke-width="2"/>
+  <rect x="195" y="72" width="14" height="32" rx="7" fill="#3B82F6"/>
+  <rect x="142" y="136" width="10" height="32" rx="5" fill="#64748B"/>
+  <text x="200" y="252" text-anchor="middle" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">MX MASTER 3S • 8000 DPI</text>
+</svg>

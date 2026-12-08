@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="400" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="phone3" x1="145" y1="30" x2="255" y2="245" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="55%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#60A5FA"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="280" rx="16" fill="url(#bg3)"/>
+  <circle cx="200" cy="140" r="95" fill="#DBEAFE"/>
+  <rect x="142" y="28" width="116" height="224" rx="22" fill="#334155"/>
+  <rect x="148" y="34" width="104" height="212" rx="18" fill="url(#phone3)"/>
+  <rect x="178" y="42" width="44" height="10" rx="5" fill="#0F172A"/>
+  <circle cx="200" cy="128" r="28" fill="#FFFFFF" opacity="0.18"/>
+  <text x="200" y="133" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">A18 PRO</text>
+  <rect x="176" y="236" width="48" height="4" rx="2" fill="#E0F2FE" opacity="0.8"/>
+</svg>

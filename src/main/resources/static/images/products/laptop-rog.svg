@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="400" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <linearGradient id="screen2" x1="80" y1="40" x2="320" y2="185" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="60%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="280" rx="16" fill="url(#bg2)"/>
+  <polygon points="320,30 370,80 320,130" fill="#93C5FD" opacity="0.25"/>
+  <rect x="78" y="38" width="244" height="154" rx="8" fill="#0F172A" stroke="#1E40AF" stroke-width="3"/>
+  <rect x="88" y="48" width="224" height="134" rx="3" fill="url(#screen2)"/>
+  <path d="M110 150 L170 90 L225 130 L290 72" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="200" y="168" text-anchor="middle" fill="#93C5FD" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2">RTX 4060 • 165Hz</text>
+  <path d="M52 196 H348 L364 216 H36 Z" fill="#1E293B"/>
+  <rect x="64" y="202" width="272" height="6" rx="2" fill="#2563EB" opacity="0.8"/>
+  <rect x="160" y="216" width="80" height="4" rx="2" fill="#38BDF8"/>
+</svg>

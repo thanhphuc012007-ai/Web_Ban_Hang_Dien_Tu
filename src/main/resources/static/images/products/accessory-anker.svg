@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none">
+  <defs>
+    <linearGradient id="bg12" x1="0" y1="0" x2="400" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="280" rx="16" fill="url(#bg12)"/>
+  <circle cx="200" cy="140" r="88" fill="#BFDBFE" opacity="0.45"/>
+  <!-- GaN Charger -->
+  <rect x="104" y="82" width="86" height="110" rx="14" fill="#1E293B" stroke="#334155" stroke-width="2.5"/>
+  <rect x="114" y="92" width="66" height="24" rx="6" fill="#2563EB"/>
+  <text x="147" y="108" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">100W GaN</text>
+  <rect x="128" y="132" width="38" height="10" rx="5" fill="#94A3B8"/>
+  <rect x="128" y="150" width="38" height="10" rx="5" fill="#94A3B8"/>
+  <rect x="128" y="168" width="38" height="10" rx="5" fill="#38BDF8"/>
+  <!-- USB-C Hub -->
+  <rect x="218" y="106" width="82" height="86" rx="10" fill="#334155" stroke="#64748B" stroke-width="2"/>
+  <path d="M259 106 V78 C259 68, 278 68, 278 78 V94" stroke="#1E40AF" stroke-width="6" stroke-linecap="round"/>
+  <rect x="232" y="122" width="54" height="12" rx="4" fill="#1E293B"/>
+  <rect x="232" y="144" width="24" height="12" rx="3" fill="#60A5FA"/>
+  <rect x="262" y="144" width="24" height="12" rx="3" fill="#60A5FA"/>
+  <text x="259" y="178" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700">7-IN-1 HUB</text>
+  <text x="200" y="236" text-anchor="middle" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">ANKER PRIME • GaN + HUB</text>
+</svg>

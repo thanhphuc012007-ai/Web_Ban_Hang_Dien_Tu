@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+
+<head th:replace="~{fragments/layout :: head(#{nav.home})}"></head>
+
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <!-- Store Intro Banner -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <div class="hero-badge" th:text="#{hero.badge}">Chính hãng 100%</div>
+                    <h1 th:text="#{hero.title}">Khám phá thế giới công nghệ hiện đại tại Electronic Store</h1>
+                    <p th:text="#{hero.subtitle}">Đa dạng sản phẩm công nghệ chính hãng.</p>
+                    <div class="hero-actions">
+                        <a href="#products" class="btn btn-lg btn-hero-light" th:text="#{hero.cta.explore}">
+                            Xem sản phẩm
+                        </a>
+                        <a th:if="${loggedInUser == null}"
+                           th:href="@{/register}"
+                           class="btn btn-lg btn-hero-ghost"
+                           th:text="#{hero.cta.register}">
+                            Tạo tài khoản ngay
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-highlights">
+                    <div class="highlight-card">
+                        <strong>7+</strong>
+                        <span>Danh mục điện tử</span>
+                    </div>
+                    <div class="highlight-card">
+                        <strong>100%</strong>
+                        <span>Hàng chính hãng</span>
+                    </div>
+                    <div class="highlight-card">
+                        <strong>24 tháng</strong>
+                        <span>Bảo hành tận tâm</span>
+                    </div>
+                    <div class="highlight-card">
+                        <strong>0%</strong>
+                        <span>Hỗ trợ trả góp</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Filter & Product Listing -->
+    <section id="products" class="catalog-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" th:text="#{home.products.title}">Sản phẩm nổi bật</h2>
+                <span class="section-count" th:text="#{home.products.count(${totalProducts})}">
+                    Đang hiển thị 12 sản phẩm
+                </span>
+            </div>
+
+            <div class="category-pills" role="navigation" aria-label="Product Categories">
+                <a th:href="@{/(keyword=${keyword})}"
+                   class="category-pill"
+                   th:classappend="${#strings.isEmpty(selectedCategory)} ? 'active'"
+                   th:text="#{home.categories.all}">
+                    Tất cả sản phẩm
+                </a>
+                <a th:each="cat : ${categories}"
+                   th:href="@{/(category=${cat}, keyword=${keyword})}"
+                   class="category-pill"
+                   th:classappend="${selectedCategory == cat} ? 'active'"
+                   th:text="${cat}">
+                    Laptop
+                </a>
+            </div>
+
+            <div th:if="${#lists.isEmpty(products)}" class="empty-state">
+                <p th:text="#{home.products.empty}">Không tìm thấy sản phẩm phù hợp.</p>
+                <a th:href="@{/}" class="btn btn-primary" th:text="#{home.products.reset}">Xem tất cả sản phẩm</a>
+            </div>
+
+            <div th:unless="${#lists.isEmpty(products)}" class="product-grid">
+                <article class="product-card" th:each="product : ${products}">
+                    <a th:href="@{/products/{id}(id=${product.id})}" class="product-thumb">
+                        <span class="product-category-badge" th:text="${product.category}">Laptop</span>
+                        <img th:src="@{${product.imageUrl}}" th:alt="${product.name}">
+                    </a>
+
+                    <div class="product-body">
+                        <div class="product-meta-row">
+                            <span class="product-brand" th:text="${product.brand}">Apple</span>
+                            <span class="badge-stock"
+                                  th:classappend="${product.inStock} ? 'badge-success' : 'badge-danger'"
+                                  th:text="${product.inStock} ? #{product.stock.in} : #{product.stock.out}">
+                                Còn hàng
+                            </span>
+                        </div>
+
+                        <h3 class="product-title">
+                            <a th:href="@{/products/{id}(id=${product.id})}" th:text="${product.name}">
+                                Tên sản phẩm
+                            </a>
+                        </h3>
+
+                        <p class="product-summary" th:text="${product.shortDescription}">
+                            Mô tả ngắn sản phẩm.
+                        </p>
+
+                        <div class="product-footer">
+                            <div class="price-group">
+                                <span class="price-current"
+                                      th:text="${#numbers.formatInteger(product.price, 1, 'POINT')} + ' ₫'">
+                                    45.990.000 ₫
+                                </span>
+                                <span class="price-original"
+                                      th:if="${product.originalPrice > product.price}"
+                                      th:text="${#numbers.formatInteger(product.originalPrice, 1, 'POINT')} + ' ₫'">
+                                    49.990.000 ₫
+                                </span>
+                            </div>
+
+                            <a th:href="@{/products/{id}(id=${product.id})}"
+                               class="btn btn-primary btn-block"
+                               th:text="#{product.detail.btn}">
+                                Xem chi tiết
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

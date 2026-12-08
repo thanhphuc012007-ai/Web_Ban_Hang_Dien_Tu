@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+
+<head th:replace="~{fragments/layout :: head(#{admin.product.form.title})}"></head>
+
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <section class="admin-section">
+        <div class="container">
+            <div class="admin-form-card">
+                <div class="admin-header">
+                    <div>
+                        <h1 class="admin-title" th:text="#{admin.product.form.title}">Thêm sản phẩm mới</h1>
+                        <p class="admin-subtitle" th:text="#{admin.product.form.subtitle}">
+                            Nhập thông tin sản phẩm cần thêm vào cửa hàng.
+                        </p>
+                    </div>
+                </div>
+
+                <form id="productCreateForm"
+                      th:action="@{/admin/products/create}"
+                      th:object="${productForm}"
+                      method="post"
+                      novalidate>
+
+                    <div class="form-group">
+                        <label for="productName" class="form-label">
+                            <span th:text="#{admin.product.name}">Tên sản phẩm</span>
+                            <span class="required-mark">*</span>
+                        </label>
+                        <input type="text"
+                               id="productName"
+                               th:field="*{name}"
+                               class="form-control"
+                               th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'"
+                               th:placeholder="#{admin.product.name.placeholder}">
+                        <div class="field-error"
+                             th:if="${#fields.hasErrors('name')}"
+                             th:errors="*{name}">Lỗi tên sản phẩm</div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productCategory" class="form-label">
+                                <span th:text="#{admin.product.category}">Danh mục</span>
+                                <span class="required-mark">*</span>
+                            </label>
+                            <select id="productCategory"
+                                    th:field="*{category}"
+                                    class="form-control"
+                                    th:classappend="${#fields.hasErrors('category')} ? 'is-invalid'">
+                                <option value="" th:text="#{admin.product.category.placeholder}">-- Chọn danh mục --</option>
+                                <option th:each="cat : ${categories}"
+                                        th:value="${cat}"
+                                        th:text="${cat}">Laptop</option>
+                            </select>
+                            <div class="field-error"
+                                 th:if="${#fields.hasErrors('category')}"
+                                 th:errors="*{category}">Lỗi danh mục</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productBrand" class="form-label">
+                                <span th:text="#{admin.product.brand}">Thương hiệu</span>
+                                <span class="required-mark">*</span>
+                            </label>
+                            <input type="text"
+                                   id="productBrand"
+                                   th:field="*{brand}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('brand')} ? 'is-invalid'"
+                                   th:placeholder="#{admin.product.brand.placeholder}">
+                            <div class="field-error"
+                                 th:if="${#fields.hasErrors('brand')}"
+                                 th:errors="*{brand}">Lỗi thương hiệu</div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productPrice" class="form-label">
+                                <span th:text="#{admin.product.price}">Giá bán (₫)</span>
+                                <span class="required-mark">*</span>
+                            </label>
+                            <input type="number"
+                                   id="productPrice"
+                                   th:field="*{price}"
+                                   class="form-control"
+                                   min="1"
+                                   th:classappend="${#fields.hasErrors('price')} ? 'is-invalid'"
+                                   th:placeholder="#{admin.product.price.placeholder}">
+                            <div class="field-error"
+                                 th:if="${#fields.hasErrors('price')}"
+                                 th:errors="*{price}">Lỗi giá bán</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productOriginalPrice" class="form-label">
+                                <span th:text="#{admin.product.originalPrice}">Giá gốc (₫)</span>
+                                <span class="required-mark">*</span>
+                            </label>
+                            <input type="number"
+                                   id="productOriginalPrice"
+                                   th:field="*{originalPrice}"
+                                   class="form-control"
+                                   min="0"
+                                   th:classappend="${#fields.hasErrors('originalPrice')} ? 'is-invalid'"
+                                   th:placeholder="#{admin.product.originalPrice.placeholder}">
+                            <div class="field-error"
+                                 th:if="${#fields.hasErrors('originalPrice')}"
+                                 th:errors="*{originalPrice}">Lỗi giá gốc</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productImageUrl" class="form-label"
+                               th:text="#{admin.product.imageUrl}">Đường dẫn ảnh</label>
+                        <input type="text"
+                               id="productImageUrl"
+                               th:field="*{imageUrl}"
+                               class="form-control"
+                               th:placeholder="#{admin.product.imageUrl.placeholder}">
+                        <div class="form-hint" th:text="#{admin.product.imageUrl.hint}">
+                            Để trống để dùng ảnh mặc định.
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productShortDescription" class="form-label">
+                            <span th:text="#{admin.product.shortDescription}">Mô tả ngắn</span>
+                            <span class="required-mark">*</span>
+                        </label>
+                        <input type="text"
+                               id="productShortDescription"
+                               th:field="*{shortDescription}"
+                               class="form-control"
+                               th:classappend="${#fields.hasErrors('shortDescription')} ? 'is-invalid'"
+                               th:placeholder="#{admin.product.shortDescription.placeholder}">
+                        <div class="field-error"
+                             th:if="${#fields.hasErrors('shortDescription')}"
+                             th:errors="*{shortDescription}">Lỗi mô tả ngắn</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productDescription" class="form-label">
+                            <span th:text="#{admin.product.description}">Mô tả chi tiết</span>
+                            <span class="required-mark">*</span>
+                        </label>
+                        <textarea id="productDescription"
+                                  th:field="*{description}"
+                                  class="form-control"
+                                  rows="4"
+                                  th:classappend="${#fields.hasErrors('description')} ? 'is-invalid'"
+                                  th:placeholder="#{admin.product.description.placeholder}"></textarea>
+                        <div class="field-error"
+                             th:if="${#fields.hasErrors('description')}"
+                             th:errors="*{description}">Lỗi mô tả chi tiết</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productSpecs" class="form-label"
+                               th:text="#{admin.product.specs}">Thông số kỹ thuật</label>
+                        <textarea id="productSpecs"
+                                  th:field="*{specsText}"
+                                  class="form-control"
+                                  rows="4"
+                                  th:placeholder="#{admin.product.specs.placeholder}"></textarea>
+                        <div class="form-hint" th:text="#{admin.product.specs.hint}">
+                            Mỗi dòng là một thông số.
+                        </div>
+                    </div>
+
+                    <div class="checkbox-row">
+                        <label class="checkbox-label" for="productInStock">
+                            <input type="checkbox" id="productInStock" th:field="*{inStock}">
+                            <span th:text="#{admin.product.inStock}">Còn hàng</span>
+                        </label>
+                        <label class="checkbox-label" for="productFeatured">
+                            <input type="checkbox" id="productFeatured" th:field="*{featured}">
+                            <span th:text="#{admin.product.featured}">Sản phẩm nổi bật</span>
+                        </label>
+                    </div>
+
+                    <div class="admin-form-actions">
+                        <button id="createProductBtn" type="submit" class="btn btn-primary btn-lg"
+                                th:text="#{admin.product.create.submit}">Thêm sản phẩm</button>
+                        <a id="cancelCreateProductLink"
+                           th:href="@{/admin/products}"
+                           class="btn btn-outline btn-lg"
+                           th:text="#{admin.product.cancel}">Hủy</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

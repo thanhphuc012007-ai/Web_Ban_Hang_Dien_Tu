@@ -1,0 +1,33 @@
+# Build output
+target/
+build/
+out/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+nbproject/private/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Local runtime / telemetry
+.github/modernize/.runtime/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+
+<head th:replace="~{fragments/layout :: head(#{login.title})}"></head>
+
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="auth-icon-circle" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                            <polyline points="10 17 15 12 10 7"></polyline>
+                            <line x1="15" y1="12" x2="3" y2="12"></line>
+                        </svg>
+                    </div>
+                    <h1 th:text="#{login.title}">Đăng nhập</h1>
+                    <p th:text="#{login.subtitle}">Chào mừng bạn quay trở lại Electronic Store.</p>
+                </div>
+
+                <form id="loginForm" th:action="@{/login}" th:object="${loginForm}" method="post" novalidate>
+                    <div class="form-group">
+                        <label for="usernameOrEmail" class="form-label">
+                            <span th:text="#{login.usernameOrEmail}">Tên đăng nhập hoặc Email</span>
+                            <span class="required-mark">*</span>
+                        </label>
+                        <input type="text"
+                               id="usernameOrEmail"
+                               th:field="*{usernameOrEmail}"
+                               class="form-control"
+                               th:classappend="${#fields.hasErrors('usernameOrEmail')} ? 'is-invalid'"
+                               th:placeholder="#{login.usernameOrEmail.placeholder}"
+                               autocomplete="username">
+                        <div class="field-error"
+                             th:if="${#fields.hasErrors('usernameOrEmail')}"
+                             th:errors="*{usernameOrEmail}">
+                            Lỗi tên đăng nhập
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label">
+                            <span th:text="#{login.password}">Mật khẩu</span>
+                            <span class="required-mark">*</span>
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="password"
+                                   id="password"
+                                   th:field="*{password}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('password')} ? 'is-invalid'"
+                                   th:placeholder="#{login.password.placeholder}"
+                                   autocomplete="current-password">
+                            <button type="button"
+                                    class="toggle-password-btn"
+                                    data-toggle-password="password"
+                                    aria-label="Toggle password visibility">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="field-error"
+                             th:if="${#fields.hasErrors('password')}"
+                             th:errors="*{password}">
+                            Lỗi mật khẩu
+                        </div>
+                    </div>
+
+                    <button id="loginBtn" type="submit" class="btn btn-primary btn-lg btn-block" th:text="#{login.submit}">
+                        Đăng nhập
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    <span th:text="#{login.noAccount}">Chưa có tài khoản?</span>
+                    <a id="toRegisterLink" th:href="@{/register}" th:text="#{login.registerLink}">Đăng ký ngay</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

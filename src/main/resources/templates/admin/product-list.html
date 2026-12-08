@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+
+<head th:replace="~{fragments/layout :: head(#{admin.products.title})}"></head>
+
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <section class="admin-section">
+        <div class="container">
+            <div class="admin-header">
+                <div>
+                    <h1 class="admin-title" th:text="#{admin.products.title}">Quản lý sản phẩm</h1>
+                    <p class="admin-subtitle" th:text="#{admin.products.subtitle}">
+                        Xem, tìm kiếm và thêm mới sản phẩm điện tử.
+                    </p>
+                </div>
+                <a id="createProductLink"
+                   th:href="@{/admin/products/create}"
+                   class="btn btn-primary"
+                   th:text="#{admin.products.create}">
+                    Thêm sản phẩm mới
+                </a>
+            </div>
+
+            <form class="admin-toolbar" th:action="@{/admin/products}" method="get" role="search">
+                <div class="admin-toolbar-field">
+                    <input id="adminKeyword"
+                           type="text"
+                           name="keyword"
+                           class="form-control"
+                           th:value="${keyword}"
+                           th:placeholder="#{admin.products.search.placeholder}"
+                           aria-label="Search products">
+                </div>
+                <div class="admin-toolbar-field">
+                    <select id="adminCategory" name="category" class="form-control" aria-label="Filter category">
+                        <option value="" th:selected="${#strings.isEmpty(selectedCategory)}"
+                                th:text="#{admin.products.filter.all}">Tất cả danh mục</option>
+                        <option th:each="cat : ${categories}"
+                                th:value="${cat}"
+                                th:text="${cat}"
+                                th:selected="${selectedCategory == cat}">Laptop</option>
+                    </select>
+                </div>
+                <button id="adminSearchBtn" type="submit" class="btn btn-primary"
+                        th:text="#{admin.products.search.btn}">Tìm / Lọc</button>
+                <a id="adminResetBtn" th:href="@{/admin/products}" class="btn btn-outline"
+                   th:text="#{admin.products.reset}">Đặt lại</a>
+            </form>
+
+            <div class="section-header admin-result-header">
+                <span id="adminProductCount" class="section-count"
+                      th:text="#{admin.products.count(${totalProducts})}">
+                    Đang hiển thị 12 sản phẩm
+                </span>
+            </div>
+
+            <div th:if="${#lists.isEmpty(products)}" class="empty-state" id="adminEmptyState">
+                <p th:text="#{admin.products.empty}">Không tìm thấy sản phẩm phù hợp.</p>
+                <a th:href="@{/admin/products/create}" class="btn btn-primary"
+                   th:text="#{admin.products.create}">Thêm sản phẩm mới</a>
+            </div>
+
+            <div th:unless="${#lists.isEmpty(products)}" class="admin-table-wrapper">
+                <table id="adminProductTable" class="admin-table">
+                    <thead>
+                    <tr>
+                        <th th:text="#{admin.product.table.image}">Ảnh</th>
+                        <th th:text="#{admin.product.table.name}">Sản phẩm</th>
+                        <th th:text="#{admin.product.table.category}">Danh mục</th>
+                        <th th:text="#{admin.product.table.brand}">Thương hiệu</th>
+                        <th th:text="#{admin.product.table.price}">Giá bán</th>
+                        <th th:text="#{admin.product.table.status}">Trạng thái</th>
+                        <th th:text="#{admin.product.table.action}">Thao tác</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr class="admin-product-row"
+                        data-testid="admin-product-row"
+                        th:each="product : ${products}"
+                        th:attr="data-product-id=${product.id},data-product-name=${product.name}">
+                        <td class="admin-cell-image">
+                            <img class="admin-product-thumb"
+                                 th:src="@{${product.imageUrl}}"
+                                 th:alt="${product.name}">
+                        </td>
+                        <td>
+                            <a class="admin-product-name"
+                               th:href="@{/products/{id}(id=${product.id})}"
+                               th:text="${product.name}">Tên sản phẩm</a>
+                            <p class="admin-product-summary" th:text="${product.shortDescription}">
+                                Mô tả ngắn
+                            </p>
+                        </td>
+                        <td th:text="${product.category}">Laptop</td>
+                        <td th:text="${product.brand}">Apple</td>
+                        <td class="admin-cell-price">
+                            <span th:text="${#numbers.formatInteger(product.price, 1, 'POINT')} + ' ₫'">
+                                45.990.000 ₫
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge-stock"
+                                  th:classappend="${product.inStock} ? 'badge-success' : 'badge-danger'"
+                                  th:text="${product.inStock} ? #{product.stock.in} : #{product.stock.out}">
+                                Còn hàng
+                            </span>
+                        </td>
+                        <td>
+                            <a class="btn btn-outline btn-sm"
+                               th:href="@{/products/{id}(id=${product.id})}"
+                               th:text="#{admin.product.table.view}">Xem</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

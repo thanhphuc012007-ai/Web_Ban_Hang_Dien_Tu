@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none">
+  <defs>
+    <linearGradient id="bg10" x1="0" y1="0" x2="400" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <linearGradient id="mon10" x1="75" y1="42" x2="325" y2="188" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#1E40AF"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="280" rx="16" fill="url(#bg10)"/>
+  <rect x="70" y="38" width="260" height="154" rx="8" fill="#0F172A" stroke="#334155" stroke-width="3"/>
+  <rect x="78" y="46" width="244" height="138" rx="3" fill="url(#mon10)"/>
+  <polygon points="110,164 175,86 238,136 294,76 294,164" fill="#FFFFFF" opacity="0.14"/>
+  <text x="200" y="114" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">27" QHD 180Hz</text>
+  <text x="200" y="136" text-anchor="middle" fill="#BAE6FD" font-family="Segoe UI, Arial, sans-serif" font-size="12">1ms GtG • IPS Gaming</text>
+  <rect x="190" y="192" width="20" height="34" fill="#334155"/>
+  <path d="M136 236 L200 222 L264 236" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

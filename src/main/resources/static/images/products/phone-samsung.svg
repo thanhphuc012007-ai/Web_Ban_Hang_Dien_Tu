@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="400" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <linearGradient id="phone4" x1="130" y1="30" x2="245" y2="245" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="280" rx="16" fill="url(#bg4)"/>
+  <circle cx="190" cy="140" r="92" fill="#BFDBFE" opacity="0.45"/>
+  <rect x="128" y="30" width="114" height="220" rx="10" fill="#475569"/>
+  <rect x="133" y="35" width="104" height="210" rx="7" fill="url(#phone4)"/>
+  <circle cx="185" cy="44" r="3" fill="#94A3B8"/>
+  <text x="185" y="135" text-anchor="middle" fill="#E0F2FE" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">GALAXY AI</text>
+  <text x="185" y="154" text-anchor="middle" fill="#93C5FD" font-family="Segoe UI, Arial, sans-serif" font-size="11">200MP • S-PEN</text>
+  <!-- S-Pen -->
+  <rect x="262" y="58" width="12" height="176" rx="6" fill="#1E40AF"/>
+  <polygon points="268,244 263,234 273,234" fill="#94A3B8"/>
+  <rect x="262" y="54" width="12" height="10" rx="3" fill="#60A5FA"/>
+</svg>

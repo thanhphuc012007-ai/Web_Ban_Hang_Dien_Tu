@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head(pageTitle)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle} + ' | ' + #{app.name}">Electronic Store</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/script.js}" defer></script>
+</head>
+
+<body>
+
+<header class="site-header" th:fragment="navbar">
+    <div class="container navbar-inner">
+        <a id="brandLogo" th:href="@{/}" class="brand-logo">
+            <span class="brand-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+            </span>
+            <span class="brand-text">Electronic <span>Store</span></span>
+        </a>
+
+        <form th:action="@{/}" method="get" class="nav-search" role="search">
+            <input type="text"
+                   name="keyword"
+                   th:value="${keyword}"
+                   th:placeholder="#{nav.search.placeholder}"
+                   aria-label="Search">
+            <button type="submit" th:text="#{nav.search.btn}">Tìm kiếm</button>
+        </form>
+
+        <button id="mobileMenuBtn"
+                type="button"
+                class="mobile-menu-btn"
+                aria-expanded="false"
+                aria-label="Toggle Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+
+        <div id="navLinksGroup" class="nav-links-group">
+            <nav class="nav-menu" aria-label="Main navigation">
+                <a th:href="@{/}" class="nav-link" th:text="#{nav.home}">Trang chủ</a>
+                <a th:href="@{/#products}" class="nav-link" th:text="#{nav.products}">Sản phẩm</a>
+                <a id="adminProductsLink" th:href="@{/admin/products}" class="nav-link"
+                   th:text="#{admin.nav}">Quản lý sản phẩm</a>
+            </nav>
+
+            <div class="lang-switch" aria-label="Language">
+                <a th:href="@{''(lang='vi')}"
+                   th:classappend="${#locale.language == 'vi'} ? 'active-lang'">VI</a>
+                <a th:href="@{''(lang='en')}"
+                   th:classappend="${#locale.language == 'en'} ? 'active-lang'">EN</a>
+            </div>
+
+            <div class="auth-actions" th:if="${loggedInUser == null}">
+                <a id="loginLink" th:href="@{/login}" class="btn btn-outline" th:text="#{nav.login}">Đăng nhập</a>
+                <a id="registerLink" th:href="@{/register}" class="btn btn-primary" th:text="#{nav.register}">Đăng ký</a>
+            </div>
+
+            <div class="auth-actions" th:if="${loggedInUser != null}">
+                <span id="userGreeting" class="user-pill">
+                    <span th:text="#{nav.greeting}">Xin chào</span>,
+                    <strong th:text="${loggedInUser.fullName}">User</strong>
+                </span>
+                <form th:action="@{/logout}" method="post" class="inline-form">
+                    <button id="logoutBtn" type="submit" class="btn btn-outline-danger" th:text="#{nav.logout}">Đăng xuất</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container alert-container" th:fragment="alerts">
+    <div id="successAlert" class="alert alert-success" role="alert" th:if="${successMessage}">
+        <div class="alert-content">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span th:text="${successMessage}">Success</span>
+        </div>
+        <button type="button" class="alert-close" data-close-alert aria-label="Close">&times;</button>
+    </div>
+
+    <div id="errorAlert" class="alert alert-error" role="alert" th:if="${errorMessage}">
+        <div class="alert-content">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span th:text="${errorMessage}">Error</span>
+        </div>
+        <button type="button" class="alert-close" data-close-alert aria-label="Close">&times;</button>
+    </div>
+</div>
+
+<footer class="site-footer" th:fragment="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a th:href="@{/}" class="footer-brand">Electronic Store</a>
+                <p th:text="#{footer.about}">Hệ thống bán lẻ thiết bị điện tử chính hãng.</p>
+            </div>
+            <div class="footer-col">
+                <h3 th:text="#{footer.categories}">Danh mục chính</h3>
+                <ul class="footer-links" th:if="${categories != null}">
+                    <li th:each="cat : ${categories}">
+                        <a th:href="@{/(category=${cat})}" th:text="${cat}">Category</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3 th:text="#{footer.contact}">Thông tin liên hệ</h3>
+                <ul class="footer-links">
+                    <li>Email: support@electronicstore.vn</li>
+                    <li>Hotline: 1900 6868</li>
+                    <li>TP. Hồ Chí Minh &amp; Hà Nội</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom" th:text="#{footer.copyright}">
+            © 2026 Electronic Store. Đã đăng ký bản quyền.
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
